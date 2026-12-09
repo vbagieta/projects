@@ -15,11 +15,13 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       background-color: #0b0b0c;
       color: #e4e4e7;
-      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 24px;
+      gap: 12px;
     }
 
     main {
@@ -111,6 +113,56 @@
       font-size: 0.7rem;
       letter-spacing: 0.06em;
       text-transform: uppercase;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 12px;
+        justify-content: space-between;
+      }
+
+      main {
+        margin: auto 0;
+      }
+
+      header {
+        padding: 10px 14px;
+      }
+
+      .content {
+        padding: 18px 14px;
+      }
+
+      h1 {
+        font-size: 1.05rem;
+        margin-bottom: 14px;
+      }
+
+      .links {
+        gap: 10px;
+      }
+
+      a.project {
+        padding: 12px 14px;
+        gap: 12px;
+      }
+
+      .project-title {
+        font-size: 0.85rem;
+        margin-bottom: 4px;
+      }
+
+      .project-desc {
+        font-size: 0.74rem;
+        line-height: 1.35;
+      }
+
+      .corner-note {
+        position: static;
+        align-self: flex-end;
+        font-size: 0.65rem;
+        padding: 5px 8px;
+      }
     }
   </style>
 </head>
