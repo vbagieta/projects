@@ -24,7 +24,7 @@
 
     main {
       width: 100%;
-      max-width: 520px;
+      max-width: 560px;
       border: 1px solid #2a2a2d;
       background: #111113;
     }
@@ -62,29 +62,55 @@
       gap: 12px;
     }
 
-    a {
+    a.project {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
+      gap: 16px;
       padding: 16px 18px;
       border: 1px solid #2a2a2d;
       background: #161619;
       color: #f4f4f5;
       text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    a:hover {
+    a.project:hover {
       border-color: #ff5500;
       background: #1c1c20;
     }
 
+    .project-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .project-desc {
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: #9ca3af;
+    }
+
     .arrow {
       color: #ff5500;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .corner-note {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      padding: 6px 10px;
+      border: 1px solid #2a2a2d;
+      background: #111113;
+      color: #8b8b92;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
   </style>
 </head>
@@ -98,23 +124,33 @@
       <h1>Pobierz aplikację</h1>
       <div class="links">
         <a
+          class="project"
           href="https://drive.google.com/file/d/155NFYQvDM2tGD3s-0XbKOa_MFqLoBeV1/view?usp=sharing"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <span>01 // Flow</span>
+          <div>
+            <div class="project-title">01 // Flow</div>
+            <div class="project-desc">Narzędzie do wyceny wydruków, generowania wycen i zarządzanie klientami</div>
+          </div>
           <span class="arrow">-&gt;</span>
         </a>
         <a
+          class="project"
           href="https://drive.google.com/file/d/1alCoZdsZ2kvGBZi08_o3k42D0UYn42H1/view?usp=sharing"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <span>02 // Loop</span>
+          <div>
+            <div class="project-title">02 // Loop</div>
+            <div class="project-desc">Inteligentne zapętalnie plików audio.</div>
+          </div>
           <span class="arrow">-&gt;</span>
         </a>
       </div>
     </div>
   </main>
+
+  <div class="corner-note">Całość jest vibe codowana</div>
 </body>
 </html>
