@@ -3,22 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MY-APP // ARCHIWUM DYSTRYBUCJI</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <title>MY-APP // DOWNLOAD</title>
   <style>
-    :root {
-      --cream: #f4f1ea;
-      --beige: #e6e1d6;
-      --charcoal: #141413;
-      --muted: #5c5952;
-      --orange: #ff5500;
-      --orange-dark: #d94800;
-      --red: #d92b2b;
-      --border: 1px solid #141413;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -26,353 +12,109 @@
     }
 
     body {
-      font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background-color: var(--cream);
-      color: var(--charcoal);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background-color: #0b0b0c;
+      color: #e4e4e7;
       min-height: 100vh;
       display: flex;
-      flex-direction: column;
-      background-image:
-        linear-gradient(to right, rgba(20, 20, 19, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(20, 20, 19, 0.05) 1px, transparent 1px);
-      background-size: 32px 32px;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
     }
 
-    .mono {
-      font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    main {
+      width: 100%;
+      max-width: 520px;
+      border: 1px solid #2a2a2d;
+      background: #111113;
     }
 
-    /* Top technical bar */
-    .topbar {
+    header {
+      padding: 14px 20px;
+      border-bottom: 1px solid #2a2a2d;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: #8b8b92;
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      padding: 12px 24px;
-      border-bottom: var(--border);
-      background: var(--beige);
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 600;
+    .dot {
+      color: #ff5500;
     }
 
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      background: var(--orange);
-      display: inline-block;
-    }
-
-    /* Main asymmetric grid */
-    .shell {
-      flex: 1;
-      max-width: 1120px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 40px 24px;
-      display: grid;
-      grid-template-columns: 1.35fr 0.95fr;
-      gap: 0;
-      align-items: stretch;
-    }
-
-    .panel {
-      border: var(--border);
-      background: var(--cream);
-      padding: 36px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .panel-left {
-      border-right: none;
-      position: relative;
-    }
-
-    .panel-right {
-      background: var(--beige);
-      padding: 0;
-    }
-
-    .index-num {
-      font-size: clamp(3.5rem, 7vw, 5.5rem);
-      font-weight: 700;
-      line-height: 0.9;
-      letter-spacing: -0.04em;
-      color: var(--charcoal);
-      margin-bottom: 24px;
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-    }
-
-    .index-tag {
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      padding: 4px 8px;
-      border: var(--border);
-      background: var(--cream);
-      color: var(--red);
-      font-weight: 600;
+    .content {
+      padding: 28px 20px;
     }
 
     h1 {
-      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-size: 1.25rem;
       font-weight: 700;
-      line-height: 1.02;
-      letter-spacing: -0.03em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      margin-bottom: 18px;
+      margin-bottom: 24px;
     }
 
-    .lead {
-      font-size: 1.05rem;
-      line-height: 1.55;
-      color: var(--muted);
-      max-width: 48ch;
-      margin-bottom: 36px;
-    }
-
-    .cta-wrap {
+    .links {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    .btn-download {
-      display: inline-flex;
+    a {
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      width: 100%;
-      padding: 18px 22px;
-      background: var(--orange);
-      color: #ffffff;
+      padding: 16px 18px;
+      border: 1px solid #2a2a2d;
+      background: #161619;
+      color: #f4f4f5;
       text-decoration: none;
-      font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      border: var(--border);
-      box-shadow: 4px 4px 0 var(--charcoal);
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    .btn-download:hover {
-      background: var(--orange-dark);
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0 var(--charcoal);
+    a:hover {
+      border-color: #ff5500;
+      background: #1c1c20;
     }
 
-    .btn-download:active {
-      transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0 var(--charcoal);
-    }
-
-    .btn-arrow {
-      font-size: 1.25rem;
-      line-height: 1;
-    }
-
-    .url-preview {
-      font-size: 0.75rem;
-      color: var(--muted);
-      word-break: break-all;
-      padding-top: 4px;
-    }
-
-    /* Right panel modular blocks */
-    .spec-header {
-      padding: 16px 24px;
-      border-bottom: var(--border);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      display: flex;
-      justify-content: space-between;
-      background: var(--charcoal);
-      color: var(--cream);
-    }
-
-    .spec-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .spec-cell {
-      padding: 20px 24px;
-      border-bottom: var(--border);
-    }
-
-    .spec-cell:nth-child(odd) {
-      border-right: var(--border);
-    }
-
-    .spec-label {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .spec-value {
-      font-size: 0.95rem;
-      font-weight: 600;
-    }
-
-    .spec-notes {
-      padding: 24px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .spec-notes h2 {
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .spec-notes p {
-      font-size: 0.88rem;
-      line-height: 1.5;
-      color: var(--muted);
-    }
-
-    .barcode {
-      height: 28px;
-      background: repeating-linear-gradient(
-        to right,
-        var(--charcoal) 0 2px,
-        transparent 2px 5px,
-        var(--charcoal) 5px 8px,
-        transparent 8px 10px,
-        var(--charcoal) 10px 11px,
-        transparent 11px 15px
-      );
-      opacity: 0.85;
-    }
-
-    footer {
-      border-top: var(--border);
-      padding: 14px 24px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.72rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      background: var(--cream);
-    }
-
-    @media (max-width: 820px) {
-      .shell {
-        grid-template-columns: 1fr;
-        padding: 20px 16px;
-      }
-
-      .panel-left {
-        border-right: var(--border);
-        border-bottom: none;
-        padding: 28px 20px;
-      }
-
-      .spec-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .spec-cell:nth-child(odd) {
-        border-right: none;
-      }
+    .arrow {
+      color: #ff5500;
     }
   </style>
 </head>
 <body>
-  <header class="topbar mono">
-    <span>LAB // DIST-01</span>
-    <span class="status-pill"><span class="status-dot"></span> BUILD DOSTĘPNY</span>
-  </header>
-
-  <main class="shell">
-    <section class="panel panel-left">
-      <div>
-        <div class="index-num">
-          <span>01</span>
-          <span class="index-tag mono">RELEASE // GDRIVE</span>
-        </div>
-        <h1>Pobierz aplikację</h1>
-        <p class="lead">
-          Oficjalny pakiet instalacyjny udostępniony w zewnętrznym archiwum Google Drive. Kliknij poniżej, aby przejść bezpośrednio do pliku.
-        </p>
-      </div>
-
-      <div class="cta-wrap">
+  <main>
+    <header>
+      <span>MY-APP // DIST</span>
+      <span><span class="dot">■</span> ONLINE</span>
+    </header>
+    <div class="content">
+      <h1>Pobierz aplikację</h1>
+      <div class="links">
         <a
-          class="btn-download"
           href="https://drive.google.com/file/d/155NFYQvDM2tGD3s-0XbKOa_MFqLoBeV1/view?usp=sharing"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <span>Pobierz aplikację</span>
-          <span class="btn-arrow mono" aria-hidden="true">-&gt;</span>
+          <span>01 // Pobierz (Link 1)</span>
+          <span class="arrow">-&gt;</span>
         </a>
-        <div class="url-preview mono">
-          SRC: drive.google.com/file/d/155NFYQvDM2tGD3s-0XbKOa_MFqLoBeV1
-        </div>
+        <a
+          href="https://drive.google.com/file/d/1alCoZdsZ2kvGBZi08_o3k42D0UYn42H1/view?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>02 // Pobierz (Link 2)</span>
+          <span class="arrow">-&gt;</span>
+        </a>
       </div>
-    </section>
-
-    <aside class="panel panel-right">
-      <div class="spec-header mono">
-        <span>SPECYFIKACJA PAKIETU</span>
-        <span>REV. 01</span>
-      </div>
-
-      <div class="spec-grid">
-        <div class="spec-cell">
-          <div class="spec-label mono">HOSTING</div>
-          <div class="spec-value">Google Drive</div>
-        </div>
-        <div class="spec-cell">
-          <div class="spec-label mono">STATUS</div>
-          <div class="spec-value">Aktywny</div>
-        </div>
-        <div class="spec-cell">
-          <div class="spec-label mono">DOSTĘP</div>
-          <div class="spec-value">Publiczny link</div>
-        </div>
-        <div class="spec-cell">
-          <div class="spec-label mono">KANAŁ</div>
-          <div class="spec-value mono">MAIN / GH-PAGES</div>
-        </div>
-      </div>
-
-      <div class="spec-notes">
-        <div>
-          <h2 class="mono">INSTRUKCJA</h2>
-          <p>
-            Po kliknięciu przycisku pobierania otworzy się karta Google Drive z możliwością zapisania pliku instalacyjnego na urządzeniu.
-          </p>
-        </div>
-        <div class="barcode" aria-hidden="true"></div>
-      </div>
-    </aside>
+    </div>
   </main>
-
-  <footer class="mono">
-    <span>MY-APP // GITHUB PAGES</span>
-    <span>ARCHIWUM DYSTRYBUCJI</span>
-  </footer>
 </body>
 </html>
