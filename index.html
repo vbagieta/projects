@@ -67,11 +67,31 @@
       background-color: #2C2C2E;
     }
 
+    .row-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
     .row-title {
       font-size: 17px;
       font-weight: 600;
       color: #FFFFFF;
       letter-spacing: -0.015em;
+    }
+
+    .version-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background-color: rgba(142, 142, 147, 0.2);
+      color: #8E8E93;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
     }
 
     .ios-divider {
@@ -92,6 +112,7 @@
       font-weight: 600;
       letter-spacing: -0.01em;
       line-height: 1.2;
+      flex-shrink: 0;
       transition: background-color 0.15s ease, transform 0.15s ease;
     }
 
@@ -117,30 +138,81 @@
 
       <div class="ios-card">
         <a
-          href="https://drive.google.com/drive/folders/1izeZrMsnyiQ-QKeo0SqdZkAGPtyHspef?usp=sharing"
-          target="_blank"
-          rel="noopener noreferrer"
+          id="flow-link"
+          href="https://github.com/vbagieta/Flow/releases/latest"
           class="ios-row"
           aria-label="Pobierz Flow"
         >
-          <span class="row-title">Flow</span>
+          <span class="row-left">
+            <span class="row-title">Flow</span>
+            <span id="flow-version" class="version-tag">...</span>
+          </span>
           <span class="btn-download">Pobierz</span>
         </a>
 
         <div class="ios-divider" aria-hidden="true"></div>
 
         <a
-          href="https://drive.google.com/drive/folders/1izeZrMsnyiQ-QKeo0SqdZkAGPtyHspef?usp=sharing"
-          target="_blank"
-          rel="noopener noreferrer"
+          id="pokevault-link"
+          href="https://github.com/vbagieta/PokeVault/releases/latest"
           class="ios-row"
           aria-label="Pobierz PokéVault"
         >
-          <span class="row-title">PokéVault</span>
+          <span class="row-left">
+            <span class="row-title">PokéVault</span>
+            <span id="pokevault-version" class="version-tag">...</span>
+          </span>
           <span class="btn-download">Pobierz</span>
         </a>
       </div>
     </section>
   </main>
+
+  <script>
+    const apps = [
+      {
+        repo: "vbagieta/Flow",
+        ext: ".exe",
+        linkId: "flow-link",
+        versionId: "flow-version"
+      },
+      {
+        repo: "vbagieta/PokeVault",
+        ext: ".apk",
+        linkId: "pokevault-link",
+        versionId: "pokevault-version"
+      }
+    ];
+
+    async function loadLatestRelease({ repo, ext, linkId, versionId }) {
+      const linkEl = document.getElementById(linkId);
+      const versionEl = document.getElementById(versionId);
+
+      try {
+        const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
+          headers: { Accept: "application/vnd.github+json" }
+        });
+        if (!res.ok) throw new Error("API error");
+
+        const data = await res.json();
+        if (data.tag_name) {
+          versionEl.textContent = data.tag_name;
+        } else {
+          versionEl.style.display = "none";
+        }
+
+        const assets = Array.isArray(data.assets) ? data.assets : [];
+        const asset = assets.find((a) => a.name && a.name.toLowerCase().endsWith(ext)) || assets[0];
+
+        if (asset && asset.browser_download_url) {
+          linkEl.href = asset.browser_download_url;
+        }
+      } catch {
+        versionEl.textContent = "latest";
+      }
+    }
+
+    apps.forEach(loadLatestRelease);
+  </script>
 </body>
 </html>
