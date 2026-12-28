@@ -3,224 +3,142 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>vbagieta • projekty</title>
+  <title>Projekty</title>
   <style>
     * {
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
       margin: 0;
       padding: 0;
+      min-height: 100dvh;
+      background-color: #000000;
+      color: #FFFFFF;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      background-color: #000000;
-      color: #ffffff;
+    .page-wrapper {
       min-height: 100dvh;
+      width: 100%;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      gap: 16px;
-      -webkit-font-smoothing: antialiased;
     }
 
-    main {
+    .container {
       width: 100%;
-      max-width: 520px;
-      background: #1c1c1e;
-      border-radius: 26px;
+      max-width: 400px;
       padding: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
     }
 
-    header {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: #8e8e93;
+    .section-header {
+      margin: 0 0 8px 0;
+      padding-left: 16px;
+      font-size: 13px;
+      font-weight: 400;
       text-transform: uppercase;
-      margin-bottom: 8px;
+      letter-spacing: 0.04em;
+      color: #8E8E93;
+      user-select: none;
     }
 
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #ff9f0a;
-      display: inline-block;
+    .ios-card {
+      background-color: #1C1C1E;
+      border-radius: 16px;
+      overflow: hidden;
     }
 
-    h1 {
-      font-size: 1.75rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 20px;
-    }
-
-    .links {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    a.project {
+    .ios-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 16px 18px;
-      border-radius: 18px;
-      background: #2c2c2e;
-      color: #ffffff;
+      padding: 14px 16px;
       text-decoration: none;
-      transition: background-color 0.2s ease, transform 0.15s ease;
+      color: #FFFFFF;
+      transition: background-color 0.15s ease;
     }
 
-    a.project:hover {
-      background: #3a3a3c;
+    .ios-row:hover,
+    .ios-row:active {
+      background-color: #2C2C2E;
     }
 
-    a.project:active {
-      transform: scale(0.985);
-    }
-
-    .project-title {
-      font-size: 1.05rem;
+    .row-title {
+      font-size: 17px;
       font-weight: 600;
-      letter-spacing: -0.01em;
-      margin-bottom: 4px;
+      color: #FFFFFF;
+      letter-spacing: -0.015em;
     }
 
-    .project-title.no-desc {
-      margin-bottom: 0;
+    .ios-divider {
+      height: 0.5px;
+      margin-left: 16px;
+      background-color: rgba(84, 84, 88, 0.65);
     }
 
-    .project-desc {
-      font-size: 0.84rem;
-      line-height: 1.4;
-      color: #aeaeb2;
-    }
-
-    .chevron {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08);
-      color: #0a84ff;
-      display: flex;
+    .btn-download {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1rem;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      background-color: rgba(120, 120, 128, 0.32);
+      color: #0A84FF;
+      font-size: 15px;
       font-weight: 600;
-      flex-shrink: 0;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      transition: background-color 0.15s ease, transform 0.15s ease;
     }
 
-    .corner-note {
-      position: fixed;
-      right: 16px;
-      bottom: 16px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: #1c1c1e;
-      color: #8e8e93;
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.02em;
+    .ios-row:hover .btn-download {
+      background-color: rgba(120, 120, 128, 0.45);
     }
 
-    @media (max-width: 600px) {
-      body {
-        padding: 14px;
-        justify-content: space-between;
-      }
+    .ios-row:active .btn-download {
+      transform: scale(0.95);
+    }
 
-      main {
-        margin: auto 0;
-        padding: 20px 16px;
-        border-radius: 22px;
-      }
-
-      h1 {
-        font-size: 1.45rem;
-        margin-bottom: 16px;
-      }
-
-      .links {
-        gap: 10px;
-      }
-
-      a.project {
-        padding: 14px 16px;
-        border-radius: 16px;
-      }
-
-      .project-title {
-        font-size: 0.98rem;
-      }
-
-      .project-desc {
-        font-size: 0.8rem;
-      }
-
-      .corner-note {
-        position: static;
-        align-self: flex-end;
-        font-size: 0.68rem;
-        padding: 6px 12px;
+    @media (max-width: 480px) {
+      .container {
+        padding: 16px;
       }
     }
   </style>
 </head>
 <body>
-  <main>
-    <header>
-      <span class="dot"></span>
-      <span>Projekty</span>
-    </header>
-    <h1>Pobierz aplikację</h1>
-    <div class="links">
-      <a
-        class="project"
-        href="https://drive.google.com/drive/folders/1izeZrMsnyiQ-QKeo0SqdZkAGPtyHspef?usp=sharing"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <div>
-          <div class="project-title">Flow</div>
-          <div class="project-desc">Narzędzie do wyceny wydruków, generowania wycen i zarządzania klientami.</div>
-        </div>
-        <span class="chevron" aria-hidden="true">›</span>
-      </a>
-      <a
-        class="project"
-        href="https://drive.google.com/drive/folders/1izeZrMsnyiQ-QKeo0SqdZkAGPtyHspef?usp=sharing"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <div>
-          <div class="project-title">Loop</div>
-          <div class="project-desc">Inteligentne tworzenie zapętlonych filmów.</div>
-        </div>
-        <span class="chevron" aria-hidden="true">›</span>
-      </a>
-      <a
-        class="project"
-        href="https://drive.google.com/drive/folders/1SgJoBfxWNNZPpCO5XHhqBFG6cyrFEHQw"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <div>
-          <div class="project-title no-desc">PokeVault</div>
-        </div>
-        <span class="chevron" aria-hidden="true">›</span>
-      </a>
-    </div>
-  </main>
+  <main class="page-wrapper">
+    <section class="container" aria-labelledby="projects-heading">
+      <h2 id="projects-heading" class="section-header">PROJEKTY</h2>
 
-  <div class="corner-note">VIBECODED with Antigravity</div>
+      <div class="ios-card">
+        <a
+          href="#link-do-flow"
+          class="ios-row"
+          aria-label="Pobierz Flow"
+        >
+          <span class="row-title">Flow</span>
+          <span class="btn-download">Pobierz</span>
+        </a>
+
+        <div class="ios-divider" aria-hidden="true"></div>
+
+        <a
+          href="https://drive.google.com/drive/folders/1izeZrMsnyiQ-QKeo0SqdZkAGPtyHspef?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ios-row"
+          aria-label="Pobierz PokéVault"
+        >
+          <span class="row-title">PokéVault</span>
+          <span class="btn-download">Pobierz</span>
+        </a>
+      </div>
+    </section>
+  </main>
 </body>
 </html>
